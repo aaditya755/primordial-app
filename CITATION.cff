@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: If you use Primordial in teaching or research, please cite it like this.
+title: 'Primordial: a 3D evolution game based on real phage experiments'
+type: software
+authors:
+  - given-names: Kushal Raj
+    family-names: Roy
+abstract: >-
+  A free browser game in which players test ideas on bacteriophages, then guide
+  a family of cells through eight eras of evolution. It works offline and
+  collects no data.
+url: https://kroy3.github.io/primordial-app/
+repository-code: https://github.com/kroy3/primordial-app
+license: MIT
+keywords:
+  - evolution
+  - bacteriophage
+  - microbiology
+  - science education
+  - educational game
