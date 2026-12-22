@@ -1475,7 +1475,8 @@
     DIFF,
   )
     .map(
-      ([k, d]) => `<button data-d="${k}" class="${s.diff === k ? 'sel' : ''}">${d.name}</button>`,
+      ([k, d]) =>
+        `<button data-d="${k}" class="${s.diff === k ? 'sel' : ''}" aria-pressed="${s.diff === k}">${d.name}</button>`,
     )
     .join('')}</div></div>
   <button class="quiet" id="wipe">Erase my progress</button><p class="sub">Progress is stored only on this device. Nothing is sent anywhere.</p>${inApp ? '' : '<button class="quiet" id="jn">Help build this game</button>'}`,
@@ -1507,7 +1508,10 @@
           SND.sfx('tap');
           s.diff = b.dataset.d;
           save();
-          document.querySelectorAll('[data-d]').forEach((q) => q.classList.toggle('sel', q === b));
+          document.querySelectorAll('[data-d]').forEach((q) => {
+            q.classList.toggle('sel', q === b);
+            q.setAttribute('aria-pressed', q === b);
+          });
         }),
     );
     on('jn', () => joinIn(() => settings(back)));
@@ -1579,7 +1583,7 @@
       ]
         .map(
           ([k, d]) =>
-            `<button class="choice ${D.set.diff === k ? 'sel' : ''}" data-d="${k}"><b>${DIFF[k].name}</b><span>${d}</span></button>`,
+            `<button class="choice ${D.set.diff === k ? 'sel' : ''}" data-d="${k}" aria-pressed="${D.set.diff === k}"><b>${DIFF[k].name}</b><span>${d}</span></button>`,
         )
         .join(
           '',
