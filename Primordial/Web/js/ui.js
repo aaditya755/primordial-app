@@ -11,7 +11,7 @@
     s.replace(/\[(\w+)\]/g, (m, k) => (GCOL[k] ? geneBadge(k, 21) : ICONS[k] ? iconSVG(k, 18) : m));
   const pct = (x) =>
     x <= 0 ? '0%' : x < 0.01 ? 'under 1%' : x >= 0.995 ? '100%' : Math.round(x * 100) + '%';
-  const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  const plural = (n, w, p = `${w}s`) => `${n} ${n === 1 ? w : p}`;
 
   // ---------- saving (on this device only) ----------
   const KEY = 'primordial.v2';
@@ -341,9 +341,7 @@
       L = [],
       who = c.hostKind === 'plant' ? 'plant' : 'giant';
     if (rep.act === 'grow' || rep.act === 'mutate') {
-      let s = rep.born
-        ? `${plural(rep.born, 'new copy').replace('copys', 'copies')}.`
-        : 'No room to copy.';
+      let s = rep.born ? `${plural(rep.born, 'new copy', 'new copies')}.` : 'No room to copy.';
       if (rep.broke) s += ` ${rep.broke} came out broken.`;
       if (rep.gained.length)
         s += ` <b>${plural(rep.gained.length, 'lucky mistake')}</b> made ${[...new Set(rep.gained.map((g) => '[' + g.gene + ']'))].join(' ')}`;
@@ -1149,7 +1147,7 @@
     show(
       `<h2>How your gene is spreading</h2><p class="sub">${T(`When the share of ${who} with [${c.need}] changes, you are watching evolution happen.`)}</p><div class="legend"><span><i style="background:#4a545b"></i>All ${who}</span><span><i style="background:#2a78d6"></i>${who[0].toUpperCase() + who.slice(1)} with the ${GENES[c.need].name}</span></div><div class="chart" id="chart"></div>
   <details><summary>Show as a table</summary><table><tr><th>Turn</th><th>All</th><th>With gene</th><th>Share</th></tr>${h.map((p) => `<tr><td>${p.gen}</td><td>${p[A]}</td><td>${p[B]}</td><td>${p[A] ? Math.round((p[B] / p[A]) * 100) : 0}%</td></tr>`).join('')}</table></details>
-  <div class="fact"><h3>So far this era</h3>${plural(s.born, 'copy').replace('copys', 'copies')} made, ${s.broke} came out broken, ${plural(s.gained, 'lucky mistake')}, ${plural(s.got, 'gene')} shared. Nature took ${s.died}, viruses took ${s.virus}.</div>${mode.traits && mode.traits.length ? `<div class="fact"><h3>Your branch</h3>${mode.traits.map((t) => `<b>${TRAITS[t].name}:</b> ${TRAITS[t].up}. ${TRAITS[t].down}.`).join('<br>')}</div>` : ''}`,
+  <div class="fact"><h3>So far this era</h3>${plural(s.born, 'copy', 'copies')} made, ${s.broke} came out broken, ${plural(s.gained, 'lucky mistake')}, ${plural(s.got, 'gene')} shared. Nature took ${s.died}, viruses took ${s.virus}.</div>${mode.traits && mode.traits.length ? `<div class="fact"><h3>Your branch</h3>${mode.traits.map((t) => `<b>${TRAITS[t].name}:</b> ${TRAITS[t].up}. ${TRAITS[t].down}.`).join('<br>')}</div>` : ''}`,
       { wide: true, close: back || (() => {}) },
     );
     drawChart($('chart'), h, A, B, c, who);
