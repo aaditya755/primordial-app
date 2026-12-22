@@ -1233,6 +1233,14 @@ h3,
   margin: 0;
   width: 100%;
 }
+.menu .quiet {
+  grid-column: 1/-1;
+  margin: 0 auto;
+  color: #d6ecf7;
+}
+.addr {
+  overflow-wrap: anywhere;
+}
 .tile {
   background: var(--glass);
   border: 1px solid var(--edge);

@@ -226,3 +226,10 @@ test('nothing in the game calls out to the network, and every script is cached f
       assert.ok(!/Math\.random|Date\.now|document\./.test(code), f + ' must stay pure');
   }
 });
+
+test('the game never links to another website, as the privacy page promises', () => {
+  const code = ['index.html', ...fs.readdirSync(path.join(web, 'js')).map((f) => 'js/' + f)]
+    .map(read)
+    .join('\n');
+  assert.ok(!/<a\b|window\.open|location\.(href|assign|replace)/.test(code));
+});

@@ -569,7 +569,7 @@
     });
     q.querySelector('.legendary').innerHTML = p
       ? `<b>${p[2]}</b><p>${p[3]}</p>`
-      : `<b class="off">${iconSVG('bulb', 19, '#ffcf5a')} What this picture gets wrong</b><p>${F.off}</p>`;
+      : `<b class="off">${iconSVG('bulb', 19, '#ffcf5a')} What this picture gets wrong</b><p>${F.off}${inApp ? '' : ` Found another mistake? Tell us at <b class="addr">${REPO}</b>`}</p>`;
     q.querySelector('nav span').textContent = `${i + 1} of ${n + 1}`;
     q.querySelector('[data-sp]').disabled = i === 0;
     q.querySelector('[data-sn]').textContent = i === n ? 'Done' : 'Next';
@@ -1041,7 +1041,11 @@
       nx = needs(p);
     show(`<div class="sub">8 puzzles, 4 billion years</div><h2>Your research is complete</h2>${D.rank ? `<div class="promo">${emblem(D.rank - 1, 64)}<span><small>You are now a</small><b>${RANK_TEXT[AGENT.RANKS[D.rank - 1].id]}</b></span></div>` : ''}<div class="dna">${CH.map((c) => geneBadge(c.need, 38)).join('')}</div>${starRow(Math.round(total / CH.length), 34, true)}<p><b>${mode.score} points</b> and ${total} of ${CH.length * 3} stars on ${DIFF[mode.diff].name}. ${p.supported} of ${CH.length} hypotheses supported.</p>
   <p>You never picked a single gene. Each one came from a <b>random mistake</b> or from <b>sharing</b>, and nature decided which cells lived.</p><div class="fact"><h3>That is evolution</h3>Phages, first cells, plants and hospital germs all follow the same rule. You learned it from the smallest of them, and used it to help a patient.</div>${nx ? `<p class="sub">Next rank: ${nx}</p>` : ''}
-  ${mode.traits.length ? `<p class="sub">Your branch: ${mode.traits.map((t) => TRAITS[t].name).join(', ')}</p>` : ''}<button class="ok" id="hm">Back to the start</button><button class="quiet" id="pf">Open my credentials</button><button class="quiet" id="sh">Copy my result</button>`);
+  ${mode.traits.length ? `<p class="sub">Your branch: ${mode.traits.map((t) => TRAITS[t].name).join(', ')}</p>` : ''}<button class="ok" id="hm">Back to the start</button><button class="quiet" id="pf">Open my credentials</button><button class="quiet" id="sh">Copy my result</button>${inApp ? '' : '<button class="quiet" id="jn">Help build this game</button>'}`);
+    on('jn', () => {
+      title();
+      joinIn();
+    });
     on('pf', () => {
       title();
       profile();
@@ -1449,6 +1453,19 @@
       .map(([k, [a, b]]) => entry(D.ach[k] ? 'trophy' : 'lock', D.ach[k] ? '#c98a10' : null, a, b))
       .join('')}`;
   }
+  // ---------- how to join in ----------
+  // Shown as text, never as a link: docs/privacy.html promises that the game doesn't link to other websites.
+  // Hidden in the iPhone app, which stays fully inside itself.
+  const REPO = 'github.com/kroy3/primordial-app';
+  function joinIn(back) {
+    show(
+      `<h2>Help build Primordial</h2><p>This game is free and open source. You can help make it better, even if you don't write code.</p>
+  <div class="fact"><h3>Pick what suits you</h3><b>Players:</b> tell us what broke or felt confusing.<br><b>Biologists:</b> check an era against its study.<br><b>Artists:</b> redraw a picture that has a mistake in it.<br><b>Teachers:</b> make a sentence easier to read.<br><b>Coders:</b> take a small starter task.</div>
+  <p>Our project page:<br><b class="addr">${REPO}</b></p><button class="ok" id="gc">Copy the address</button><p class="sub">Paste it into your browser. To take part you need a GitHub account, which is for ages 13 and up.</p>`,
+      { wide: true, close: back || (() => {}) },
+    );
+    on('gc', () => copy('https://' + REPO));
+  }
   function settings(back) {
     const s = D.set;
     show(
@@ -1461,7 +1478,7 @@
       ([k, d]) => `<button data-d="${k}" class="${s.diff === k ? 'sel' : ''}">${d.name}</button>`,
     )
     .join('')}</div></div>
-  <button class="quiet" id="wipe">Erase my progress</button><p class="sub">Progress is stored only on this device. Nothing is sent anywhere.</p>`,
+  <button class="quiet" id="wipe">Erase my progress</button><p class="sub">Progress is stored only on this device. Nothing is sent anywhere.</p>${inApp ? '' : '<button class="quiet" id="jn">Help build this game</button>'}`,
       { wide: true, close: back || (() => {}) },
     );
     $('vm').oninput = (e) => {
@@ -1493,6 +1510,7 @@
           document.querySelectorAll('[data-d]').forEach((q) => q.classList.toggle('sel', q === b));
         }),
     );
+    on('jn', () => joinIn(() => settings(back)));
     let sure = false;
     $('wipe').onclick = () => {
       if (!sure) {
@@ -1621,7 +1639,7 @@
     $('title').classList.remove('hidden');
     $('title').innerHTML =
       `<header><h1>Primordial</h1><p class="tag">Test ideas on phages. Solve 4 billion years of evolution.</p></header><nav class="menu">${r ? `<button class="ok" id="tc">Continue<small>${CH[r.ch].title}, ${DIFF[r.diff].name}</small></button>` : ''}
-   <button class="${r ? 'tile' : 'ok'}" id="tn">${r ? iconSVG('play', 22, '#fff') + 'New story' : 'Enter the lab'}</button><button class="tile" id="td">${iconSVG('cal', 22, '#fff')}Daily</button><button class="tile" id="te">${iconSVG('lineage', 22, '#fff')}Eras</button><button class="tile" id="tg">${iconSVG('book', 22, '#fff')}Field guide</button><button class="tile" id="tt">${D.rank ? emblem(D.rank - 1, 24) : iconSVG('trophy', 22, '#fff')}Credentials</button><button class="tile" id="ts">${iconSVG('sound', 22, '#fff')}Settings</button>${r ? '' : `<button class="tile" id="tf">${iconSVG('target', 22, '#fff')}Difficulty</button>`}</nav>`;
+   <button class="${r ? 'tile' : 'ok'}" id="tn">${r ? iconSVG('play', 22, '#fff') + 'New story' : 'Enter the lab'}</button><button class="tile" id="td">${iconSVG('cal', 22, '#fff')}Daily</button><button class="tile" id="te">${iconSVG('lineage', 22, '#fff')}Eras</button><button class="tile" id="tg">${iconSVG('book', 22, '#fff')}Field guide</button><button class="tile" id="tt">${D.rank ? emblem(D.rank - 1, 24) : iconSVG('trophy', 22, '#fff')}Credentials</button><button class="tile" id="ts">${iconSVG('sound', 22, '#fff')}Settings</button>${r ? '' : `<button class="tile" id="tf">${iconSVG('target', 22, '#fff')}Difficulty</button>`}${inApp ? '' : '<button class="quiet" id="tj">Free and open source. Help build it</button>'}</nav>`;
     on('tc', () => {
       mode = {
         type: 'story',
@@ -1642,6 +1660,7 @@
     on('tg', () => guide());
     on('tt', () => profile());
     on('ts', () => settings());
+    on('tj', () => joinIn());
   }
 
   // ---------- input & lifecycle ----------
