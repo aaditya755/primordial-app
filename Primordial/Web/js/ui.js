@@ -1253,7 +1253,7 @@
        'mutate',
        '#7a4fd0',
        'Mutate (2 energy)',
-       'Half your cells copy sloppily. New genes are 4 times more likely, but at least twice as many copies break, and a failed copy can hurt its parent too. The more broken cells you have, the worse it gets.',
+       'Half your cells copy sloppily, and luck decides what changes. New genes are 4 times more likely, but at least twice as many copies break, and a failed copy can hurt its parent too. The more broken cells you have, the worse it gets.',
      ],
      [
        'shelter',
@@ -1511,14 +1511,20 @@
         }),
     );
     on('jn', () => joinIn(() => settings(back)));
-    let sure = false;
-    $('wipe').onclick = () => {
+    let sure = 0;
+    const wipe = $('wipe'),
+      calm = wipe.textContent;
+    wipe.onclick = () => {
       if (!sure) {
-        sure = true;
-        $('wipe').textContent =
-          'Tap again to erase stars, ranks, your notebook and your saved story';
+        wipe.textContent = 'Tap again to erase stars, ranks, your notebook and your saved story';
+        // stand down after five seconds, so a stray tap later can't erase anything
+        sure = setTimeout(() => {
+          sure = 0;
+          wipe.textContent = calm;
+        }, 5000);
         return;
       }
+      clearTimeout(sure);
       const keep = D.set;
       D = blank();
       D.set = keep;

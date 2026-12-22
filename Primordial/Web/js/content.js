@@ -22,7 +22,7 @@ const ERA_SHORT = {
 };
 const STORY = {
   soup: {
-    intro: `Your cells float in a warm young ocean, eating little <b>food molecules</b> that formed on their own. Every cell that eats makes the supply smaller. <b>Soon it will be gone.</b>`,
+    intro: `Your cells float in a warm young ocean, eating <b>food molecules</b>. Every meal shrinks the supply, and <b>soon it will be gone.</b> You can't steer evolution. Your moves only change the <b>odds</b>.`,
     goal: 'Get the [tool] food-maker gene before the food runs out',
     hint: 'Only copying mistakes can make a brand-new gene. More cells copying means more chances.',
     win: 'Your cells can make their own food!',
@@ -1403,7 +1403,7 @@ const BOT = {
     t: 'See <b>Next turn</b> above? That is the chance that a cell without {g} dies. What could you do before it climbs?',
   },
   teachMutate: {
-    t: "<b>Mutate</b> makes new genes 4 times more likely, but it breaks cells, and broken cells don't count. When is that worth it?",
+    t: "<b>Mutate</b> can't pick a gene. It makes new ones 4 times more likely, but it breaks cells, and those don't count. When is that worth it?",
   },
   teachTap: {
     t: 'Tap any cell to read its genes. Tap the <b>cell counter</b> to see your gene spread as a graph.',
@@ -1581,13 +1581,13 @@ const HONEST = [
 ];
 const SOURCES = [
   'Fondi M. (2011) Bioinformatics of Genome Evolution. Firenze University Press. The main source for the story.',
-  'Weiss M. et al. (2016) The physiology and habitat of the last universal common ancestor. Nature Microbiology 1:16116.',
-  'Moody E. et al. (2024) The nature of the last universal common ancestor. Nature Ecology & Evolution.',
-  "Lyons T. et al. (2014) The rise of oxygen in Earth's early ocean and atmosphere. Nature 506:307.",
-  'Martin W. et al. (2015) Endosymbiotic theories for eukaryote origin. Phil Trans R Soc B 370:20140330.',
-  'Herron M. et al. (2019) De novo origins of multicellularity in response to predation. Scientific Reports 9:2328.',
-  'Emiliani G. et al. (2009) A horizontal gene transfer at the origin of phenylpropanoid metabolism. Biology Direct 4:7.',
-  'Antimicrobial Resistance Collaborators (2022) Global burden of bacterial antimicrobial resistance in 2019. Lancet 399:629.',
+  'Weiss M. et al. (2016) The physiology and habitat of the last universal common ancestor. Nature Microbiology 1:16116. doi:10.1038/nmicrobiol.2016.116',
+  'Moody E. et al. (2024) The nature of the last universal common ancestor and its impact on the early Earth system. Nature Ecology & Evolution 8:1654. doi:10.1038/s41559-024-02461-1',
+  "Lyons T. et al. (2014) The rise of oxygen in Earth's early ocean and atmosphere. Nature 506:307. doi:10.1038/nature13068",
+  'Martin W. et al. (2015) Endosymbiotic theories for eukaryote origin. Phil Trans R Soc B 370:20140330. doi:10.1098/rstb.2014.0330',
+  'Herron M. et al. (2019) De novo origins of multicellularity in response to predation. Scientific Reports 9:2328. doi:10.1038/s41598-019-39558-8',
+  'Emiliani G. et al. (2009) A horizontal gene transfer at the origin of phenylpropanoid metabolism. Biology Direct 4:7. doi:10.1186/1745-6150-4-7',
+  'Antimicrobial Resistance Collaborators (2022) Global burden of bacterial antimicrobial resistance in 2019. Lancet 399:629. doi:10.1016/S0140-6736(21)02724-0',
   'Luria S. and Delbrück M. (1943) Mutations of bacteria from virus sensitivity to virus resistance. Genetics 28:491. doi:10.1093/genetics/28.6.491',
   'Hershey A. and Rotman R. (1949) Genetic recombination between host-range and plaque-type mutants of bacteriophage in single bacterial cells. Genetics 34:44. doi:10.1093/genetics/34.1.44',
   'Hendrix R. et al. (1999) Evolutionary relationships among diverse bacteriophages and prophages. PNAS 96:2192. doi:10.1073/pnas.96.5.2192',
@@ -1615,7 +1615,7 @@ const SOURCES = [
   'van Houte S. et al. (2016) The diversity-generating benefits of a prokaryotic adaptive immune system. Nature 532:385. doi:10.1038/nature17436',
   'Meyer J. et al. (2016) Ecological speciation of bacteriophage lambda in allopatry and sympatry. Science 354:1301. doi:10.1126/science.aai8446',
   'Borin J. et al. (2021) Coevolutionary phage training leads to greater bacterial suppression and delays the evolution of phage resistance. PNAS 118:e2104592118. doi:10.1073/pnas.2104592118',
-  'Phage papers were found through PubMed.',
+  'Phage papers and DOIs were found through PubMed.',
 ];
 const TROPHIES = {
   first: ['First spark', 'Get a new gene from a copying mistake'],
