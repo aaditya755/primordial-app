@@ -97,4 +97,4 @@ The same files also ship as an iPhone and iPad app. See [docs/ios-release.md](do
 
 ## Credits and license
 
-Code is under the [MIT license](LICENSE). Game text and pictures are under [CC BY 4.0](LICENSE-CONTENT). three.js and the fonts keep their own licenses. The science draws on Marco Fondi's *Bioinformatics of Genome Evolution* (2011) and the studies listed in the field guide. The pictures were made with an AI image generator, and much of the code was written with Claude. Details are in [CREDITS.md](CREDITS.md).
+Code is under the [MIT license](LICENSE). Game text and pictures are under [CC BY 4.0](LICENSE-CONTENT). three.js and the fonts keep their own licenses. The science draws on Marco Fondi's *Bioinformatics of Genome Evolution* (2011) and the studies listed in the field guide. The pictures were made with an AI image generator. Details are in [CREDITS.md](CREDITS.md).
