@@ -636,6 +636,7 @@ void main(){ vec3 N=normalize(vN),V=normalize(vV); float f=1.-max(dot(N,V),0.); 
       }
     }
     u.glow.material.opacity = lerp(u.glow.material.opacity, lit ? 0.34 : 0, 0.1);
+    u.glow.visible = u.glow.material.opacity > 0.004; // an unseen glow still costs a draw call
     const q = u.mat.uniforms;
     q.dull.value = lerp(q.dull.value, dull, 0.08);
     q.flash.value *= 0.9;
@@ -759,6 +760,37 @@ void main(){ vec3 N=normalize(vN),V=normalize(vV); float f=1.-max(dot(N,V),0.); 
       m.rotation.set(0, rnd(0, 6), rnd(-0.3, 0.3));
       envGroup.add(m);
     }
+  }
+  // One frond, one unit tall, as a single shape: a flat disc with seven pairs of leaves.
+  // Drawn as separate parts, the fronds alone took 195 draw calls per frame.
+  function frondGeo() {
+    const at = new THREE.Object3D(),
+      pos = [],
+      nor = [],
+      ix = [];
+    const put = (geo) => {
+      at.updateMatrix();
+      const g = geo.clone().applyMatrix4(at.matrix),
+        base = pos.length / 3;
+      pos.push(...g.attributes.position.array);
+      nor.push(...g.attributes.normal.array);
+      for (const i of g.index.array) ix.push(base + i);
+    };
+    at.scale.set(0.24, 0.5, 1);
+    at.position.y = 0.55;
+    put(new THREE.CircleGeometry(1, 24));
+    for (let k = 0; k < 7; k++)
+      for (const s of [-1, 1]) {
+        at.scale.set(0.13 * (1 - Math.abs(k - 3) * 0.14), 0.03, 0.04);
+        at.position.set(s * 0.1, 0.25 + k * 0.095, 0.03);
+        at.rotation.z = s * 0.6;
+        put(GEO.sphereLo);
+      }
+    const out = new THREE.BufferGeometry();
+    out.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    out.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+    out.setIndex(ix);
+    return out;
   }
   // dark shapes close to the lens give depth and fill the bottom of tall screens
   function foreground(color, kind) {
@@ -1052,30 +1084,19 @@ void main(){ vec3 N=normalize(vN),V=normalize(vV); float f=1.-max(dot(N,V),0.); 
       rocks(9, '#235356');
       foreground('#051c26', 'weed');
       // soft fern-like fronds of the Ediacaran sea floor
+      const shape = frondGeo();
       for (let i = 0; i < 13; i++) {
-        const g = new THREE.Group(),
-          h = rnd(1.4, 3.4),
+        const h = rnd(1.4, 3.4),
           m = std(pick3(['#c77a9a', '#d9a066', '#9a7ac0']), {
             roughness: 0.8,
             side: THREE.DoubleSide,
-          });
-        const geo = new THREE.CircleGeometry(1, 24);
-        const f = new THREE.Mesh(geo, m);
-        f.scale.set(h * 0.24, h * 0.5, 1);
-        f.position.y = h * 0.55;
-        g.add(f);
-        for (let k = 0; k < 7; k++)
-          for (const s of [-1, 1]) {
-            const r = new THREE.Mesh(GEO.sphereLo, m);
-            r.scale.set(h * 0.13 * (1 - Math.abs(k - 3) * 0.14), h * 0.03, 0.04);
-            r.position.set(s * h * 0.1, h * (0.25 + k * 0.095), 0.03);
-            r.rotation.z = s * 0.6;
-            g.add(r);
-          }
-        g.position.set(rnd(-13, 13), -0.5, rnd(-10, -3.2));
-        g.userData.p = rnd(0, 6);
-        envGroup.add(g);
-        fronds.push(g);
+          }),
+          f = new THREE.Mesh(shape, m);
+        f.scale.set(h, h, 1);
+        f.position.set(rnd(-13, 13), -0.5, rnd(-10, -3.2));
+        f.userData.p = rnd(0, 6);
+        envGroup.add(f);
+        fronds.push(f);
       }
       const snow = particles(220, [-16, 16, -1, 14, -12, 6], '#e4fff0', 0.1, 0.5);
       envStep = (t) => drift(snow, -0.005, t);

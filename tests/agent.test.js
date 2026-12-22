@@ -10,7 +10,8 @@ const E = require('../Primordial/Web/js/engine.js'),
 const web = path.join(__dirname, '../Primordial/Web'),
   read = (f) => fs.readFileSync(path.join(web, f), 'utf8');
 const C = vm.runInNewContext(
-  read('js/content.js') + ';({LAB,CASE,FIGS,IMG,OPT_ICON,PLAN,BOT,NOTES,RANK_TEXT,TROPHIES,STORY})',
+  read('js/content.js') +
+    ';({LAB,CASE,FIGS,IMG,OPT_ICON,PLAN,BOT,NOTES,RANK_TEXT,TROPHIES,STORY,SOURCES})',
 );
 
 // play whole games with several kinds of player and collect everything the agent says
@@ -225,6 +226,14 @@ test('nothing in the game calls out to the network, and every script is cached f
     if (f === 'agent.js' || f === 'engine.js')
       assert.ok(!/Math\.random|Date\.now|document\./.test(code), f + ' must stay pure');
   }
+});
+
+test('every journal article in the source list has a DOI, listed once', () => {
+  const papers = C.SOURCES.filter((s) => /\(\d{4}\)/.test(s) && !/University Press/.test(s)),
+    dois = papers.map((s) => (s.match(/ doi:(10\.\d{4,}\/\S+)$/) || [])[1]);
+  assert.ok(papers.length >= 34);
+  papers.forEach((s, i) => assert.ok(dois[i], `no DOI: ${s}`));
+  assert.strictEqual(new Set(dois).size, dois.length);
 });
 
 test('the game never links to another website, as the privacy page promises', () => {
