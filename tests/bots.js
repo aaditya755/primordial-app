@@ -101,6 +101,18 @@ module.exports = { BOTS, play, rate };
 if (require.main === module) {
   const p = (x) => (x * 100).toFixed(0).padStart(4) + '%',
     [, , era, diff = 'normal'] = process.argv;
+  const check = (what, name, valid) => {
+    if (valid.includes(name)) return;
+    console.error(`Unknown ${what} "${name}". Use one of: ${valid.join(', ')}`);
+    process.exit(1);
+  };
+  if (era)
+    check(
+      'era',
+      era,
+      CH.map((c) => c.key),
+    );
+  check('difficulty', diff, Object.keys(E.DIFF));
   CH.forEach((c, i) => {
     if (era && era !== c.key) return;
     const x = rate(i, 'expert', 120, { diff });
