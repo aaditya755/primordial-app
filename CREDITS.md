@@ -7,7 +7,7 @@ The code is under the MIT license (`LICENSE`). The game text, figures, badges, i
 - **Science content** based on Marco Fondi, *Bioinformatics of Genome Evolution: From Ancestral to Modern Metabolism*, Firenze University Press, 2011 (ISBN 978-88-6655-045-7). The game paraphrases ideas from the book; it does not reproduce its text or figures.
 - Further sources are listed in the game under Field guide > Sources.
 - **Music and sound effects** are synthesized by the game itself (`Primordial/Web/js/audio.js`).
-- Game design, code and art: Kushal Raj Roy, built with Claude (Anthropic).
+- Game design, code and art: Kushal Raj Roy.
 
 ## Pictures
 
