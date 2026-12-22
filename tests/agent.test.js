@@ -242,3 +242,12 @@ test('the game never links to another website, as the privacy page promises', ()
     .join('\n');
   assert.ok(!/<a\b|window\.open|location\.(href|assign|replace)/.test(code));
 });
+
+test('every [icon] in the story text exists', () => {
+  const { GCOL, ICONS } = vm.runInNewContext(read('js/icons.js') + ';({GCOL,ICONS})'),
+    text = read('js/content.js').replace(/^\s*\/\/.*$/gm, ''),
+    names = [...text.matchAll(/\[(\w+)\]/g)].map((m) => m[1]),
+    wrong = names.filter((n) => !Object.hasOwn(GCOL, n) && !Object.hasOwn(ICONS, n));
+  assert.ok(names.length > 0);
+  assert.deepStrictEqual([...new Set(wrong)], [], 'unknown icon names');
+});
